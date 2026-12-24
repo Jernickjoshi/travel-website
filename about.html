@@ -3,33 +3,45 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About Us - Wanderly</title>
-  <!-- Shared stylesheet made by L. The path starts in the same folder as this page. -->
+  <title>About Us - Explore World</title>
+
+  <!-- Fonts used by the shared stylesheet (Inter for text, Playfair Display for headings).
+       If L already loads these on the other pages, copy L's exact link here. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+
+  <!-- 1) L's shared stylesheet first, 2) this page's own stylesheet second -->
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/about.css">
 </head>
-<body class="page">
+<body>
 
   <!-- ===== NAVIGATION BAR (must be identical on every page) ===== -->
-  <header class="site-header">
-    <nav class="navbar container">
-      <a href="index.html" class="logo">Wanderly</a>
-      <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="destinations.html">Destinations</a></li>
-        <li><a href="services.html">Services</a></li>
-        <li><a href="about.html" aria-current="page">About Us</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </nav>
+  <header id="navbar" class="glass-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">E</span>
+        <span class="brand-title">Explore <span>World</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="destinations.html">Destinations</a>
+        <a href="services.html">Services</a>
+        <a href="about.html" aria-current="page">About Us</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
   </header>
 
   <main>
 
-    <!-- ===== 1. HEADING AND INTRO ===== -->
-    <section class="section page-intro">
-      <div class="container">
-        <h1 class="section-title">About Wanderly</h1>
-        <p class="section-text">
+    <!-- ===== 1. INTRO BANNER ===== -->
+    <section class="hero about-hero">
+      <div class="hero-content">
+        <span class="hero-eyebrow glass-pill">About us</span>
+        <h1 class="hero-title font-serif">The people behind <span>Explore World</span></h1>
+        <p class="hero-subtitle">
           We help people turn "someday" trips into real journeys, with simple
           planning, honest prices and local knowledge.
         </p>
@@ -37,19 +49,24 @@
     </section>
 
     <!-- ===== 2. OUR STORY ===== -->
-    <section class="section story">
+    <section class="section-block">
       <div class="container">
-        <h2 class="section-title">Our Story</h2>
-        <p class="section-text">
-          Wanderly started when a group of friends tried to plan one trip
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Our story</p>
+            <h2 class="section-title">How it all started</h2>
+          </div>
+        </div>
+        <p class="about-text">
+          Explore World started when a group of friends tried to plan one trip
           together and found it took longer than the trip itself. Prices were
           unclear, advice was scattered and every website said something different.
         </p>
-        <p class="section-text">
+        <p class="about-text">
           We decided to build the planner we wished we had: one place to choose
           a destination, pick a package and book with confidence.
         </p>
-        <p class="section-text">
+        <p class="about-text">
           Today we work with local guides and trusted hotels to make travel
           easier, whether it is a weekend by the beach or a week in the hills.
         </p>
@@ -57,7 +74,7 @@
     </section>
 
     <!-- ===== 3. MISSION AND VISION ===== -->
-    <section class="section">
+    <section class="section-block about-band">
       <div class="container">
         <div class="mv-grid">
           <div class="mv-card">
@@ -73,48 +90,63 @@
     </section>
 
     <!-- ===== 4. OUR TEAM ===== -->
-    <section class="section team">
+    <section class="section-block">
       <div class="container">
-        <h2 class="section-title">Meet Our Team</h2>
-        <p class="section-text">The five people behind Wanderly.</p>
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Our team</p>
+            <h2 class="section-title">Meet the five of us</h2>
+          </div>
+          <p class="section-desc">The people who plan, build and look after every trip.</p>
+        </div>
 
         <div class="team-grid">
 
-          <!-- Each member card has the same 4 parts in the same order: photo, name, role, bio.
+          <!-- Every card has the same parts in the same order: photo, then name, role and bio.
                Replace the names, roles and photos with your real ones. -->
           <article class="team-card">
-            <img class="team-photo" src="images/team-a.jpg" alt="Portrait of A">
-            <h3 class="team-name">A</h3>
-            <p class="team-role">Founder and Trip Planner</p>
-            <p class="team-bio">Plans the perfect first impression for every trip.</p>
+            <img class="team-photo" src="images/team-a.jpg" alt="Portrait of A" loading="lazy">
+            <div class="team-info">
+              <h3 class="team-name">A</h3>
+              <p class="team-role">Founder and Trip Planner</p>
+              <p class="team-bio">Plans the perfect first impression for every trip.</p>
+            </div>
           </article>
 
           <article class="team-card">
-            <img class="team-photo" src="images/team-l.jpg" alt="Portrait of L">
-            <h3 class="team-name">L</h3>
-            <p class="team-role">Destination Expert</p>
-            <p class="team-bio">Knows the best places, and the best time to visit them.</p>
+            <img class="team-photo" src="images/team-l.jpg" alt="Portrait of L" loading="lazy">
+            <div class="team-info">
+              <h3 class="team-name">L</h3>
+              <p class="team-role">Destination Expert</p>
+              <p class="team-bio">Knows the best places, and the best time to visit them.</p>
+            </div>
           </article>
 
           <article class="team-card">
-            <img class="team-photo" src="images/team-y.jpg" alt="Portrait of Y">
-            <h3 class="team-name">Y</h3>
-            <p class="team-role">Services Manager</p>
-            <p class="team-bio">Handles flights, stays and everything in between.</p>
+            <img class="team-photo" src="images/team-y.jpg" alt="Portrait of Y" loading="lazy">
+            <div class="team-info">
+              <h3 class="team-name">Y</h3>
+              <p class="team-role">Services Manager</p>
+              <p class="team-bio">Handles flights, stays and everything in between.</p>
+            </div>
           </article>
 
           <article class="team-card">
-            <img class="team-photo" src="images/team-j.jpg" alt="Portrait of J">
-            <h3 class="team-name">J</h3>
-            <p class="team-role">Quality and Customer Care</p>
-            <p class="team-bio">Checks every detail so your trip runs smoothly.</p>
+            <img class="team-photo" src="images/team-j.jpg" alt="Portrait of J" loading="lazy">
+            <div class="team-info">
+              <h3 class="team-name">J</h3>
+              <p class="team-role">Quality and Customer Care</p>
+              <p class="team-bio">Checks every detail so your trip runs smoothly.</p>
+            </div>
           </article>
 
           <article class="team-card">
-            <img class="team-photo" src="images/team-v.jpg" alt="Portrait of V">
-            <h3 class="team-name">V</h3>
-            <p class="team-role">Customer Support Lead</p>
-            <p class="team-bio">Always one message away when you need help.</p>
+            <img class="team-photo" src="images/team-v.jpg" alt="Portrait of V" loading="lazy">
+            <div class="team-info">
+              <h3 class="team-name">V</h3>
+              <p class="team-role">Customer Support Lead</p>
+              <p class="team-bio">Always one message away when you need help.</p>
+            </div>
           </article>
 
         </div>
@@ -122,20 +154,25 @@
     </section>
 
     <!-- ===== 5. OUR NUMBERS (optional: delete this whole section if the team skips it) ===== -->
-    <section class="section">
+    <section class="section-block about-stats">
       <div class="container">
-        <h2 class="section-title">Wanderly in Numbers</h2>
-        <div class="stats-grid">
-          <div class="stat-item">
-            <p class="stat-number">500+</p>
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">In numbers</p>
+            <h2 class="section-title">Explore World so far</h2>
+          </div>
+        </div>
+        <div class="about-stats-grid">
+          <div class="stat-card glass-pill">
+            <p class="stat-value">500+</p>
             <p class="stat-label">Happy travellers</p>
           </div>
-          <div class="stat-item">
-            <p class="stat-number">50+</p>
+          <div class="stat-card glass-pill">
+            <p class="stat-value">50+</p>
             <p class="stat-label">Destinations</p>
           </div>
-          <div class="stat-item">
-            <p class="stat-number">20+</p>
+          <div class="stat-card glass-pill">
+            <p class="stat-value">20+</p>
             <p class="stat-label">Local guides</p>
           </div>
         </div>
@@ -143,20 +180,26 @@
     </section>
 
     <!-- ===== 6. CALL TO ACTION ===== -->
-    <section class="section cta">
+    <section class="section-block about-cta">
       <div class="container">
-        <p class="cta-text">Ready to plan your next trip with us?</p>
-        <a href="contact.html" class="btn btn-primary">Contact Us</a>
+        <p class="about-cta-text">Ready to plan your next trip with us?</p>
+        <a href="contact.html" class="btn-gold">Contact Us</a>
       </div>
     </section>
 
   </main>
 
   <!-- ===== FOOTER (must be identical on every page) ===== -->
-  <footer class="site-footer">
-    <div class="container">
-      <p>&copy; 2026 Wanderly. All rights reserved.</p>
-      <p>Explore more. Worry less.</p>
+  <footer>
+    <div class="container footer-inner">
+      <p>&copy; 2026 Explore World. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="destinations.html">Destinations</a>
+        <a href="services.html">Services</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
     </div>
   </footer>
 
