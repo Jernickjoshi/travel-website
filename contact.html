@@ -4,78 +4,147 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Explore World - Contact</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Explore World Tourism | Contact Us</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
-<header>
-    <div class="logo">Explore World</div>
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="destination.html">Destinations</a>
-        <a href="services.html">Services</a>
-        <a href="contact.html">Contact</a>
-    </nav>
-</header>
-
-<div class="page-banner">
-    <h1>Contact Us</h1>
-    <p>We are here to help you plan your dream vacation.</p>
-</div>
-
-<section>
-    <div class="contact-container">
-
-        <div class="contact-info">
-            <h2>Get in Touch</h2>
-
-            <p><strong>Company:</strong> Explore World Tourism</p>
-            <br>
-            <p><strong>Email:</strong> info@exploreworld.com</p>
-            <br>
-            <p><strong>Phone:</strong> +91 98765 43210</p>
-            <br>
-            <p><strong>Address:</strong> Chennai, Tamil Nadu, India</p>
-            <br>
-            <p>
-                Contact us for destination information,
-                holiday packages and travel enquiries.
-            </p>
+    <!-- Header -->
+    <header id="navbar" class="glass-nav">
+        <div class="nav-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-mark">E</span>
+                <span class="brand-title">Explore <span>World</span></span>
+            </a>
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="destination.html">Destinations</a>
+                <a href="services.html">Services</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html" aria-current="page">Contact</a>
+            </nav>
         </div>
+    </header>
 
-        <div class="contact-form">
-            <h2>Send an Enquiry</h2>
-
-            <form action="#" method="post">
-                <input type="text" name="name"
-                       placeholder="Your Name" required>
-
-                <input type="email" name="email"
-                       placeholder="Your Email" required>
-
-                <input type="text" name="subject"
-                       placeholder="Subject" required>
-
-                <textarea name="message"
-                          placeholder="Your Message"
-                          required></textarea>
-
-                <button type="submit" class="btn">
-                    Send Message
-                </button>
-            </form>
-        </div>
-
+    <!-- Banner -->
+    <div class="page-banner">
+        <h1>Contact Us</h1>
+        <p>Let's Plan Your Next Dream Vacation!</p>
     </div>
-</section>
 
-<footer>
-    <p>© 2026 Explore World Tourism | Travel Beyond Limits</p>
-</footer>
+    <!-- Contact Section -->
+    <section class="contact-section">
+
+        <div class="section-title">
+            <h2>Get in Touch</h2>
+            <p>We are here to help you explore the world.</p>
+        </div>
+
+        <div class="contact-container">
+
+            <!-- Contact Information -->
+            <div class="contact-info">
+
+                <h2>Contact Information</h2>
+
+                <div class="info-item">
+                    <div class="icon">🏢</div>
+                    <div>
+                        <h3>Company</h3>
+                        <p>Explore World Tourism</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="icon">📧</div>
+                    <div>
+                        <h3>Email Address</h3>
+                        <p>info@exploreworld.com</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="icon">📞</div>
+                    <div>
+                        <h3>Phone Number</h3>
+                        <p>+91 98765 43210</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="icon">📍</div>
+                    <div>
+                        <h3>Our Location</h3>
+                        <p>Chennai, Tamil Nadu, India</p>
+                    </div>
+                </div>
+
+                <img
+                    src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800"
+                    alt="Travel customer support team"
+                    class="support-image">
+
+            </div>
+
+            <!-- Contact Form -->
+            <div class="contact-form">
+
+                <h2>Send an Enquiry</h2>
+
+                <form action="#" method="post">
+
+                    <input type="text"
+                           name="name"
+                           placeholder="Enter Your Name"
+                           required>
+
+                    <input type="email"
+                           name="email"
+                           placeholder="Enter Your Email"
+                           required>
+
+                    <input type="text"
+                           name="subject"
+                           placeholder="Enter Subject"
+                           required>
+
+                    <textarea name="message"
+                              placeholder="Write Your Message"
+                              required></textarea>
+
+                    <button type="submit" class="btn">
+                        Send Message ✈
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Google Map -->
+    <section class="map-section">
+
+        <h2>Find Us on the Map</h2>
+
+        <iframe
+            src="https://maps.google.com/maps?q=Chennai%20Tamil%20Nadu%20India&t=&z=12&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            allowfullscreen>
+        </iframe>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Explore World Tourism | All Rights Reserved</p>
+        <p>Explore More | Travel More | Live More</p>
+    </footer>
 
 </body>
 </html>
-
-
