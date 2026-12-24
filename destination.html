@@ -3,19 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Explore World — 45 Most Admirable Destinations (World · India · Tamil Nadu)</title>
+  <title>Aurelia Voyages — 45 Most Admirable Destinations (World · India · Tamil Nadu)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <!-- Linked external CSS file -->
   <link rel="stylesheet" href="destination.css" />
-  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
 
   <!-- TOP NAVIGATION -->
   <header id="navbar" class="glass-nav">
     <div class="nav-inner">
-<<<<<<< HEAD
       <a href="#top" class="brand">
         <span class="brand-mark">E</span>
         <div class="brand-title">Explore <span>World</span></div>
@@ -28,20 +27,18 @@
         <a href="#sec-india" data-jump="india">India (15)</a>
         <a href="#sec-tamilnadu" data-jump="tamilnadu">Tamil Nadu (15)</a>
         <a href="#gallery-strip">Gallery</a>
-=======
-      <a href="index.html" class="brand">
-        <span class="brand-mark">E</span>
-        <span class="brand-title">Explore <span>World</span></span>
-      </a>
-
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="index.html">Home</a>
-        <a href="destination.html" aria-current="page">Destinations</a>
-        <a href="services.html">Services</a>
-        <a href="about.html">About Us</a>
-        <a href="contact.html">Contact</a>
->>>>>>> upstream/main
       </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" type="button" class="glass-pill" aria-label="Toggle dark mode">
+          <span id="themeIcon">🌙</span>
+        </button>
+        <button id="openFavoritesBtn" type="button" class="btn-gold">
+          <span>♥</span>
+          <span>Trip List</span>
+          <span id="favCountBadge">0</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -158,7 +155,7 @@
   <footer>
     <div class="container footer-inner">
       <div>
-        <div class="brand-title">Explore <span>World</span></div>
+        <div class="brand-title">Aurelia <span>Voyages</span></div>
         <p style="font-size:0.78rem; margin-top:0.35rem;">45 curated destinations · 15 World · 15 India · 15 Tamil Nadu · External CSS edition</p>
       </div>
       <div class="footer-links">
@@ -595,7 +592,7 @@
       if (!ids.length) { showToast('Add a few destinations first!'); return; }
       const total = ids.reduce((s, id) => s + Number(savedTrips[id] || 0), 0);
       const text = [
-        `Explore World — My Custom Destination Itinerary (${ids.length} places · ${total} days)`,
+        `Aurelia Voyages — My Custom Destination Itinerary (${ids.length} places · ${total} days)`,
         ...ids.map((id, i) => {
           const d = DESTINATIONS.find(x => x.id === id);
           return `${i + 1}. ${d.name} (${d.location}) — ${savedTrips[id]} days | Best: ${d.season}`;
