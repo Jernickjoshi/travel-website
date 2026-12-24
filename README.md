@@ -5,7 +5,7 @@ A simple 5-page travel website built as a team project for the DevOps Bootcamp (
 Pages
 Page	File	Description
 Home	index.html	Hero banner, featured destinations, reasons to choose us, and a call to action
-Destinations	destinations.html	Cards for popular places with a short description, best time to visit and starting price
+Destinations	destination.html	Cards for popular places with a short description, best time to visit and starting price
 Services	services.html	What we offer, how booking works, and packages
 About Us	about.html	Our story, mission and vision, the team, and key numbers
 Contact	contact.html	Contact form, contact details and map
@@ -21,7 +21,7 @@ No frameworks, backend or database. It is a simple static website.
 Project Structure
 travel-website/
 ├── index.html           Home page
-├── destinations.html    Destinations page
+├── destination.html     Destinations page
 ├── services.html        Services page
 ├── about.html           About Us page
 ├── contact.html         Contact page
