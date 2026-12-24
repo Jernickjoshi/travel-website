@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aurelia Voyages — 45 Most Admirable Destinations (World · India · Tamil Nadu)</title>
+  <title>Explore World — 45 Most Admirable Destinations (World · India · Tamil Nadu)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
@@ -16,11 +16,12 @@
   <header id="navbar" class="glass-nav">
     <div class="nav-inner">
       <a href="#top" class="brand">
-        <span class="brand-mark">A</span>
-        <div class="brand-title">Aurelia <span>Voyages</span></div>
+        <span class="brand-mark">E</span>
+        <div class="brand-title">Explore <span>World</span></div>
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
         <a href="#featured">Spotlights</a>
         <a href="#sec-world" data-jump="world">World (15)</a>
         <a href="#sec-india" data-jump="india">India (15)</a>
@@ -154,7 +155,7 @@
   <footer>
     <div class="container footer-inner">
       <div>
-        <div class="brand-title">Aurelia <span>Voyages</span></div>
+        <div class="brand-title">Explore <span>World</span></div>
         <p style="font-size:0.78rem; margin-top:0.35rem;">45 curated destinations · 15 World · 15 India · 15 Tamil Nadu · External CSS edition</p>
       </div>
       <div class="footer-links">
@@ -591,7 +592,7 @@
       if (!ids.length) { showToast('Add a few destinations first!'); return; }
       const total = ids.reduce((s, id) => s + Number(savedTrips[id] || 0), 0);
       const text = [
-        `Aurelia Voyages — My Custom Destination Itinerary (${ids.length} places · ${total} days)`,
+        `Explore World — My Custom Destination Itinerary (${ids.length} places · ${total} days)`,
         ...ids.map((id, i) => {
           const d = DESTINATIONS.find(x => x.id === id);
           return `${i + 1}. ${d.name} (${d.location}) — ${savedTrips[id]} days | Best: ${d.season}`;
