@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurelia Voyages — 45 Most Admirable Destinations (World · India · Tamil Nadu)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <!-- Linked external CSS file -->
+  <link rel="stylesheet" href="destination.css" />
+</head>
+<body>
+
+  <!-- TOP NAVIGATION -->
+  <header id="navbar" class="glass-nav">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">A</span>
+        <div class="brand-title">Aurelia <span>Voyages</span></div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#featured">Spotlights</a>
+        <a href="#sec-world" data-jump="world">World (15)</a>
+        <a href="#sec-india" data-jump="india">India (15)</a>
+        <a href="#sec-tamilnadu" data-jump="tamilnadu">Tamil Nadu (15)</a>
+        <a href="#gallery-strip">Gallery</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" type="button" class="glass-pill" aria-label="Toggle dark mode">
+          <span id="themeIcon">🌙</span>
+        </button>
+        <button id="openFavoritesBtn" type="button" class="btn-gold">
+          <span>♥</span>
+          <span>Trip List</span>
+          <span id="favCountBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="top" class="hero">
+    <div class="hero-media">
+      <img src="images/hero_banner.jpg" alt="Sunlit coastal mountain cliffs at golden hour" class="hero-zoom" />
+      <div class="hero-overlay"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow glass-pill">
+        <span>●</span>
+        Curated Collection · World · India · Tamil Nadu
+      </div>
+
+      <h1 class="hero-title">
+        Discover the World’s Most <span>Admirable</span> Destinations
+      </h1>
+
+      <p class="hero-subtitle">
+        An extraordinary visual atlas of <strong>45 breathtaking places</strong> — 15 global icons, 15 wonders of India, and 15 timeless treasures of Tamil Nadu — crafted with immersive photography and interactive trip planning.
+      </p>
+
+      <div class="hero-search">
+        <input id="heroSearch" type="text" placeholder="Search Santorini, Taj Mahal, Madurai, waterfalls, beaches..." />
+        <button id="heroExploreBtn" type="button" class="btn-gold">Explore</button>
+      </div>
+
+      <div class="hero-stats">
+        <button type="button" data-quick-realm="world" class="stat-card glass-pill">
+          <div class="stat-value" style="color:#7dd3fc;">15</div>
+          <div class="stat-label">World Wonders</div>
+        </button>
+        <button type="button" data-quick-realm="india" class="stat-card glass-pill">
+          <div class="stat-value" style="color:#fcd34d;">15</div>
+          <div class="stat-label">India Gems</div>
+        </button>
+        <button type="button" data-quick-realm="tamilnadu" class="stat-card glass-pill">
+          <div class="stat-value" style="color:#6ee7b7;">15</div>
+          <div class="stat-label">Tamil Nadu</div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED SPOTLIGHTS -->
+  <section id="featured" class="section-block">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Editor’s Spotlights</div>
+          <h2 class="section-title">Three Realms, Three Crown Jewels</h2>
+        </div>
+        <p class="section-desc">Handpicked signature escapes representing the finest beauty across the globe, India, and Tamil Nadu.</p>
+      </div>
+      <div id="spotlightGrid" class="spotlight-grid"></div>
+    </div>
+  </section>
+
+  <!-- STICKY FILTER BAR -->
+  <section id="explorer">
+    <div class="container">
+      <div class="filter-row">
+        <div class="filter-pills no-scrollbar" id="realmFilters">
+          <button type="button" data-realm="all" class="realm-btn active">All Realms (45)</button>
+          <button type="button" data-realm="world" class="realm-btn">🌍 World (15)</button>
+          <button type="button" data-realm="india" class="realm-btn">🇮🇳 India (15)</button>
+          <button type="button" data-realm="tamilnadu" class="realm-btn">🛕 Tamil Nadu (15)</button>
+        </div>
+
+        <div class="filter-controls">
+          <input id="filterSearch" type="text" placeholder="Filter places..." class="control-input" />
+          <select id="sortSelect" aria-label="Sort destinations" class="control-input">
+            <option value="featured">Featured</option>
+            <option value="rating">Top Rated</option>
+            <option value="az">A → Z</option>
+          </select>
+          <button id="viewToggle" type="button" class="control-input">▦ Grid</button>
+        </div>
+      </div>
+
+      <div class="filter-pills no-scrollbar" id="categoryFilters" style="margin-top:0.65rem;">
+        <button type="button" data-cat="all" class="cat-btn active">All Styles</button>
+        <button type="button" data-cat="Heritage & Temples" class="cat-btn">Heritage & Temples</button>
+        <button type="button" data-cat="Mountains & Hills" class="cat-btn">Mountains & Hills</button>
+        <button type="button" data-cat="Beaches & Islands" class="cat-btn">Beaches & Islands</button>
+        <button type="button" data-cat="Nature & Waterfalls" class="cat-btn">Nature & Waterfalls</button>
+        <button type="button" data-cat="Culture & Cities" class="cat-btn">Culture & Cities</button>
+        <button type="button" data-cat="Desert & Wonders" class="cat-btn">Desert & Wonders</button>
+        <span id="resultsCount" class="results-count">Showing 45 of 45</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN DESTINATIONS CONTAINER -->
+  <main class="container" id="destinationsContainer"></main>
+
+  <!-- MOSAIC GALLERY STRIP -->
+  <section id="gallery-strip">
+    <div class="container">
+      <div class="section-header" style="border-color:rgba(255,255,255,0.12);">
+        <div>
+          <div class="eyebrow" style="color:var(--gold-400);">Visual Immersion</div>
+          <h2 class="section-title" style="color:#ffffff;">All 45 Frames — Pure Wanderlust</h2>
+        </div>
+        <button id="openSlideshowBtn" type="button" class="btn-gold">▶ Launch Fullscreen Gallery</button>
+      </div>
+      <div id="mosaicGrid"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <div class="brand-title">Aurelia <span>Voyages</span></div>
+        <p style="font-size:0.78rem; margin-top:0.35rem;">45 curated destinations · 15 World · 15 India · 15 Tamil Nadu · External CSS edition</p>
+      </div>
+      <div class="footer-links">
+        <a href="#top">Back to Top</a>
+        <a href="#sec-world" data-jump="world">World (15)</a>
+        <a href="#sec-india" data-jump="india">India (15)</a>
+        <a href="#sec-tamilnadu" data-jump="tamilnadu">Tamil Nadu (15)</a>
+      </div>
+      <div style="font-size:0.76rem; color:#64748b;">Styled via destination.css</div>
+    </div>
+  </footer>
+
+  <!-- IMMERSIVE DETAIL LIGHTBOX MODAL -->
+  <div id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <button id="modalClose" type="button" aria-label="Close modal">✕</button>
+      <button id="modalPrev" type="button" class="modal-nav-btn" aria-label="Previous destination">‹</button>
+      <button id="modalNext" type="button" class="modal-nav-btn" aria-label="Next destination">›</button>
+
+      <div class="modal-hero">
+        <img id="modalImg" src="" alt="" />
+        <div class="dest-card-scrim"></div>
+        <div class="modal-hero-content">
+          <div>
+            <div class="modal-badges">
+              <span id="modalRealmBadge" class="pill-tag"></span>
+              <span id="modalCatBadge" class="pill-tag"></span>
+              <span id="modalRating" class="pill-tag pill-gold"></span>
+            </div>
+            <h3 id="modalTitle" style="font-size:2.1rem; font-weight:700; line-height:1.15;"></h3>
+            <p id="modalLocation" style="font-size:0.92rem; color:#e2e8f0; margin-top:0.25rem;"></p>
+          </div>
+          <button id="modalFavBtn" type="button" class="btn-gold">
+            <span id="modalFavIcon">♡</span>
+            <span id="modalFavText">Save to Trip</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <p id="modalDesc" style="font-size:1.05rem; color:var(--text-muted);"></p>
+
+        <div class="modal-facts">
+          <div class="fact-box">
+            <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-subtle); font-weight:700;">Best Season</div>
+            <div id="modalSeason" style="font-size:0.9rem; font-weight:600; margin-top:0.25rem;"></div>
+          </div>
+          <div class="fact-box">
+            <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-subtle); font-weight:700;">Ideal Stay</div>
+            <div id="modalDays" style="font-size:0.9rem; font-weight:600; margin-top:0.25rem;"></div>
+          </div>
+          <div class="fact-box">
+            <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-subtle); font-weight:700;">Region</div>
+            <div id="modalRegion" style="font-size:0.9rem; font-weight:600; margin-top:0.25rem;"></div>
+          </div>
+          <div class="fact-box">
+            <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-subtle); font-weight:700;">Signature Vibe</div>
+            <div id="modalVibe" style="font-size:0.9rem; font-weight:600; margin-top:0.25rem;"></div>
+          </div>
+        </div>
+
+        <div>
+          <h4 style="font-size:1.25rem; margin-bottom:0.75rem;">Signature Highlights</h4>
+          <ul id="modalHighlights" class="highlights-grid"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OUT TRIP PLANNER DRAWER -->
+  <div id="drawerBackdrop"></div>
+  <aside id="tripDrawer" aria-label="Trip wishlist drawer">
+    <div class="drawer-header">
+      <div>
+        <h3 style="font-size:1.4rem;">My Trip Wishlist</h3>
+        <p style="font-size:0.76rem; color:var(--text-subtle);"><span id="drawerCount">0</span> destinations · <span id="drawerTotalDays">0</span> planned days</p>
+      </div>
+      <button id="closeDrawerBtn" type="button" style="font-size:1.2rem; padding:0.4rem;">✕</button>
+    </div>
+
+    <div id="drawerList" class="drawer-body"></div>
+
+    <div class="drawer-footer" style="display:flex; flex-direction:column; gap:0.6rem;">
+      <button id="copyPlanBtn" type="button" class="btn-gold" style="width:100%;">Copy Trip Itinerary Summary</button>
+      <button id="clearPlanBtn" type="button" class="btn-outline">Clear All Saved Places</button>
+    </div>
+  </aside>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const DESTINATIONS = [
+      // ==================== 15 WORLD DESTINATIONS ====================
+      { id: 'w_santorini', realm: 'world', realmLabel: 'World', rank: 1, name: 'Santorini', location: 'Cyclades, Greece', region: 'Europe', category: 'Beaches & Islands', rating: 4.9, season: 'May – Oct', days: 4, vibe: 'Cliffside Romance', img: 'images/w_santorini.jpg', summary: 'Whitewashed villages draped across volcanic caldera cliffs above the deep sapphire Aegean Sea, glowing beneath unforgettable golden sunsets.', highlights: ['Oia caldera sunset walk', 'Blue-domed churches of Fira', 'Volcanic red & black sand beaches'] },
+      { id: 'w_kyoto', realm: 'world', realmLabel: 'World', rank: 2, name: 'Kyoto', location: 'Kansai, Japan', region: 'Asia', category: 'Heritage & Temples', rating: 4.9, season: 'Mar – May · Nov', days: 5, vibe: 'Timeless Serenity', img: 'images/w_kyoto.jpg', summary: 'Japan’s ancient imperial capital blending lantern-lit wooden teahouses, blooming cherry blossoms, serene Zen gardens, and over a thousand temples.', highlights: ['Yasaka Pagoda at twilight', 'Arashiyama Bamboo Grove', 'Fushimi Inari vermilion gates'] },
+      { id: 'w_swiss_alps', realm: 'world', realmLabel: 'World', rank: 3, name: 'Zermatt & Matterhorn', location: 'Valais, Switzerland', region: 'Europe', category: 'Mountains & Hills', rating: 4.9, season: 'Jun – Sep · Dec – Mar', days: 4, vibe: 'Alpine Majesty', img: 'images/w_swiss_alps.jpg', summary: 'Car-free alpine village framed by the iconic pyramid peak of the Matterhorn, mirrored in crystal-clear glacial lakes and snow-blanketed meadows.', highlights: ['Riffelsee sunrise reflection', 'Gornergrat panoramic railway', 'High-altitude glacier trails'] },
+      { id: 'w_machu_picchu', realm: 'world', realmLabel: 'World', rank: 4, name: 'Machu Picchu', location: 'Cusco Region, Peru', region: 'South America', category: 'Desert & Wonders', rating: 4.9, season: 'May – Sep', days: 3, vibe: 'Mystical Wonder', img: 'images/w_machu_picchu.jpg', summary: 'A 15th-century Inca stone citadel perched dramatically on a misty emerald ridge high in the Peruvian Andes, wrapped in cloud forest silence.', highlights: ['Sun Gate dawn arrival', 'Inca stone terraces', 'Huayna Picchu ridge vista'] },
+      { id: 'w_bora_bora', realm: 'world', realmLabel: 'World', rank: 5, name: 'Bora Bora', location: 'Leeward Islands, French Polynesia', region: 'Oceania', category: 'Beaches & Islands', rating: 4.9, season: 'May – Oct', days: 5, vibe: 'Lagoon Paradise', img: 'images/w_bora_bora.jpg', summary: 'Luminous turquoise coral lagoon ringed by overwater thatched bungalows rising toward the dramatic emerald volcanic spire of Mount Otemanu.', highlights: ['Overwater villa mornings', 'Coral garden snorkeling', 'Mount Otemanu boat cruise'] },
+      { id: 'w_banff', realm: 'world', realmLabel: 'World', rank: 6, name: 'Banff & Moraine Lake', location: 'Alberta, Canada', region: 'North America', category: 'Mountains & Hills', rating: 4.9, season: 'Jun – Sep', days: 4, vibe: 'Glacial Wilderness', img: 'images/w_banff.jpg', summary: 'Canada’s crown jewel national park famed for surreal glacially fed turquoise lakes framed by towering jagged peaks of the Canadian Rockies.', highlights: ['Moraine Lake sunrise overlook', 'Lake Louise canoeing', 'Icefields Parkway drive'] },
+      { id: 'w_amalfi', realm: 'world', realmLabel: 'World', rank: 7, name: 'Amalfi Coast', location: 'Campania, Italy', region: 'Europe', category: 'Culture & Cities', rating: 4.8, season: 'May – Sep', days: 4, vibe: 'Coastal Dolce Vita', img: 'images/w_amalfi.jpg', summary: 'Cascading pastel cliffside villages, fragrant lemon groves, and dramatic Mediterranean sea curves linking Positano, Amalfi, and Ravello.', highlights: ['Positano cliffside golden hour', 'Path of the Gods hike', 'Ravello panoramic villas'] },
+      { id: 'w_petra', realm: 'world', realmLabel: 'World', rank: 8, name: 'Petra', location: 'Ma’an, Jordan', region: 'Middle East', category: 'Desert & Wonders', rating: 4.9, season: 'Mar – May · Oct – Nov', days: 2, vibe: 'Rose-Red Antiquity', img: 'images/w_petra.jpg', summary: 'The legendary Rose City carved directly into glowing sandstone canyons by the ancient Nabataeans, revealed dramatically through the narrow Siq.', highlights: ['Al-Khazneh Treasury facade', 'Candlelit Petra by Night', 'Monastery cliff ascent'] },
+      { id: 'w_iceland', realm: 'world', realmLabel: 'World', rank: 9, name: 'Kirkjufell & Aurora', location: 'Snæfellsnes, Iceland', region: 'Europe', category: 'Nature & Waterfalls', rating: 4.9, season: 'Sep – Mar', days: 5, vibe: 'Arctic Magic', img: 'images/w_iceland.jpg', summary: 'Shimmering emerald and violet ribbons of the Northern Lights dancing above Iceland’s sculpted mountain peaks and thundering twilight waterfalls.', highlights: ['Aurora borealis viewing', 'Kirkjufellsfoss cascades', 'Glacier lagoons & hot springs'] },
+      { id: 'w_maldives', realm: 'world', realmLabel: 'World', rank: 10, name: 'Maldives Atolls', location: 'Indian Ocean, Maldives', region: 'Asia', category: 'Beaches & Islands', rating: 4.9, season: 'Nov – Apr', days: 4, vibe: 'Barefoot Luxury', img: 'images/w_maldives.jpg', summary: 'A shimmering constellation of powdery coral sandbanks and translucent lagoons teeming with vibrant reefs and peaceful island horizons.', highlights: ['Private sandbank escapes', 'Manta ray reef diving', 'Sunset dhoni sailing'] },
+      { id: 'w_grand_canyon', realm: 'world', realmLabel: 'World', rank: 11, name: 'Grand Canyon', location: 'Arizona, USA', region: 'North America', category: 'Desert & Wonders', rating: 4.8, season: 'Mar – May · Sep – Nov', days: 3, vibe: 'Monumental Scale', img: 'images/w_grand_canyon.jpg', summary: 'Millions of years of sculpted crimson, ochre, and amber rock strata plunging toward the winding Colorado River beneath sweeping desert skies.', highlights: ['South Rim golden hour', 'Bright Angel Trail walk', 'Helicopter rim panorama'] },
+      { id: 'w_serengeti', realm: 'world', realmLabel: 'World', rank: 12, name: 'Serengeti Plains', location: 'Mara Region, Tanzania', region: 'Africa', category: 'Nature & Waterfalls', rating: 4.9, season: 'Jun – Oct', days: 4, vibe: 'Untamed Safari', img: 'images/w_serengeti.jpg', summary: 'Endless amber savannas dotted with iconic flat-top acacias where wildlife migrations unfold under vast glowing East African sunsets.', highlights: ['Great Migration herds', 'Dawn game drives', 'Golden savanna horizon'] },
+      { id: 'w_cappadocia', realm: 'world', realmLabel: 'World', rank: 13, name: 'Cappadocia', location: 'Central Anatolia, Turkey', region: 'Europe / Asia', category: 'Desert & Wonders', rating: 4.9, season: 'Apr – Jun · Sep – Oct', days: 3, vibe: 'Skyward Dream', img: 'images/w_cappadocia.jpg', summary: 'Surreal volcanic fairy chimneys and rose-colored canyons filled at daybreak with dozens of colorful hot air balloons drifting silently overhead.', highlights: ['Sunrise balloon flight', 'Stone-carved cave stays', 'Göreme Open-Air Valley'] },
+      { id: 'w_queenstown', realm: 'world', realmLabel: 'World', rank: 14, name: 'Queenstown & Milford', location: 'South Island, New Zealand', region: 'Oceania', category: 'Mountains & Hills', rating: 4.9, season: 'Nov – Mar', days: 5, vibe: 'Epic Fjords', img: 'images/w_queenstown.jpg', summary: 'Sheer glacier-carved cliffs plunging into glassy emerald fjords while silver waterfalls cascade beneath swirling Southern Alps mist.', highlights: ['Milford Sound fjord cruise', 'Lake Wakatipu skyline', 'Alpine scenic flights'] },
+      { id: 'w_paris', realm: 'world', realmLabel: 'World', rank: 15, name: 'Paris', location: 'Île-de-France, France', region: 'Europe', category: 'Culture & Cities', rating: 4.8, season: 'Apr – Jun · Sep – Oct', days: 4, vibe: 'Artistic Elegance', img: 'images/w_paris.jpg', summary: 'The timeless City of Light where illuminated boulevards, historic stone bridges, and the golden Eiffel Tower shimmer over the River Seine.', highlights: ['Seine twilight cruise', 'Eiffel Tower evening sparkle', 'Louvre & Montmartre lanes'] },
+
+      // ==================== 15 INDIA DESTINATIONS ====================
+      { id: 'i_taj_mahal', realm: 'india', realmLabel: 'India', rank: 1, name: 'Taj Mahal', location: 'Agra, Uttar Pradesh', region: 'North India', category: 'Heritage & Temples', rating: 4.9, season: 'Oct – Mar', days: 2, vibe: 'Marble Perfection', img: 'images/i_taj_mahal.jpg', summary: 'A luminous ivory-white marble masterpiece glowing softly in dawn light, celebrated across the globe for flawless symmetry and timeless artistry.', highlights: ['Sunrise main gate entry', 'Symmetrical reflection pool', 'Agra Fort riverfront vista'] },
+      { id: 'i_jaipur', realm: 'india', realmLabel: 'India', rank: 2, name: 'Jaipur (Pink City)', location: 'Rajasthan, India', region: 'West India', category: 'Heritage & Temples', rating: 4.8, season: 'Oct – Mar', days: 3, vibe: 'Royal Splendor', img: 'images/i_jaipur.jpg', summary: 'Terracotta palaces, latticed sandstone facades, and hilltop fortresses radiating regal Rajput heritage and vibrant bazaar artistry.', highlights: ['Hawa Mahal morning glow', 'Amber Fort courtyards', 'City Palace architecture'] },
+      { id: 'i_alleppey', realm: 'india', realmLabel: 'India', rank: 3, name: 'Alleppey Backwaters', location: 'Kerala, India', region: 'South India', category: 'Nature & Waterfalls', rating: 4.9, season: 'Sep – Mar', days: 3, vibe: 'Emerald Stillness', img: 'images/i_alleppey.jpg', summary: 'A tranquil labyrinth of palm-lined canals, emerald paddy fields, and traditional wooden houseboats drifting slowly through God’s Own Country.', highlights: ['Overnight kettuvallam cruise', 'Coconut-shaded village canals', 'Sunset Vembanad Lake'] },
+      { id: 'i_ladakh', realm: 'india', realmLabel: 'India', rank: 4, name: 'Leh–Ladakh (Pangong)', location: 'Ladakh, India', region: 'Himalayas', category: 'Mountains & Hills', rating: 4.9, season: 'Jun – Sep', days: 6, vibe: 'High-Altitude Awe', img: 'images/i_ladakh.jpg', summary: 'Stark golden trans-Himalayan peaks framing the surreal electric blue waters of Pangong Tso high above the clouds.', highlights: ['Pangong Tso shifting blues', 'Khardung La mountain pass', 'Whitewashed cliff monasteries'] },
+      { id: 'i_varanasi', realm: 'india', realmLabel: 'India', rank: 5, name: 'Varanasi Ghats', location: 'Uttar Pradesh, India', region: 'North India', category: 'Heritage & Temples', rating: 4.8, season: 'Oct – Mar', days: 2, vibe: 'Sacred Twilight', img: 'images/i_varanasi.jpg', summary: 'One of the world’s oldest living cities where glowing oil lamps, wooden boats, and centuries-old stone steps illuminate the banks of the Ganges.', highlights: ['Evening Ganga Aarti lamps', 'Sunrise wooden boat ride', 'Ancient riverfront temples'] },
+      { id: 'i_goa', realm: 'india', realmLabel: 'India', rank: 6, name: 'Palolem & South Goa', location: 'Goa, India', region: 'West Coast', category: 'Beaches & Islands', rating: 4.7, season: 'Nov – Feb', days: 4, vibe: 'Coastal Leisure', img: 'images/i_goa.jpg', summary: 'Sweeping golden crescent beaches bordered by leaning coconut palms, gentle Arabian Sea waves, and vibrant sunlit coastal charm.', highlights: ['Palolem sunset shoreline', 'Dolphin-spotting coves', 'Heritage Latin Quarter'] },
+      { id: 'i_udaipur', realm: 'india', realmLabel: 'India', rank: 7, name: 'Udaipur', location: 'Rajasthan, India', region: 'West India', category: 'Culture & Cities', rating: 4.9, season: 'Oct – Mar', days: 3, vibe: 'City of Lakes', img: 'images/i_udaipur.jpg', summary: 'Romantic marble palaces floating effortlessly across shimmering Lake Pichola beneath the soft amber ridges of the Aravalli Hills.', highlights: ['Lake Pichola evening boat', 'Taj Lake Palace vistas', 'City Palace balconies'] },
+      { id: 'i_hampi', realm: 'india', realmLabel: 'India', rank: 8, name: 'Hampi', location: 'Karnataka, India', region: 'South India', category: 'Heritage & Temples', rating: 4.9, season: 'Oct – Feb', days: 3, vibe: 'Ancient Ruins', img: 'images/i_hampi.jpg', summary: 'UNESCO-listed Vijayanagara temple ruins and carved granite chariots scattered across surreal golden boulder hills and lush groves.', highlights: ['Vittala Temple Stone Chariot', 'Matanga Hill sunrise', 'Tungabhadra riverside ruins'] },
+      { id: 'i_rishikesh', realm: 'india', realmLabel: 'India', rank: 9, name: 'Rishikesh', location: 'Uttarakhand, India', region: 'Himalayas', category: 'Nature & Waterfalls', rating: 4.8, season: 'Sep – Apr', days: 3, vibe: 'Mountain Serenity', img: 'images/i_rishikesh.jpg', summary: 'Where the emerald Ganges emerges from misty Himalayan foothills beneath iconic suspension bridges and peaceful riverside sanctuaries.', highlights: ['Dawn suspension bridge walk', 'Riverside yoga retreats', 'White-water river rafting'] },
+      { id: 'i_darjeeling', realm: 'india', realmLabel: 'India', rank: 10, name: 'Darjeeling', location: 'West Bengal, India', region: 'East India', category: 'Mountains & Hills', rating: 4.8, season: 'Mar – May · Oct – Nov', days: 3, vibe: 'Misty Tea Hills', img: 'images/i_darjeeling.jpg', summary: 'Terraced emerald tea estates cascading across cool Himalayan ridges beneath the towering snow-crowned silhouette of Kanchenjunga.', highlights: ['Tiger Hill golden dawn', 'Heritage tea estate tasting', 'Himalayan mountain railway'] },
+      { id: 'i_andaman', realm: 'india', realmLabel: 'India', rank: 11, name: 'Havelock, Andaman', location: 'Andaman & Nicobar, India', region: 'Islands', category: 'Beaches & Islands', rating: 4.9, season: 'Nov – Apr', days: 5, vibe: 'Crystal Sanctuary', img: 'images/i_andaman.jpg', summary: 'Powdery white coral sands of Radhanagar Beach embraced by dense emerald rainforest and luminous turquoise island waters.', highlights: ['Radhanagar Beach sunset', 'Vibrant coral reef diving', 'Elephant Beach water sports'] },
+      { id: 'i_jaisalmer', realm: 'india', realmLabel: 'India', rank: 12, name: 'Jaisalmer', location: 'Rajasthan, India', region: 'Thar Desert', category: 'Desert & Wonders', rating: 4.8, season: 'Oct – Mar', days: 3, vibe: 'Golden Mirage', img: 'images/i_jaisalmer.jpg', summary: 'A living honey-gold sandstone fortress rising dramatically out of rippling Thar Desert dunes bathed in warm glowing sunset light.', highlights: ['Golden Fort ramparts', 'Sam Sand Dunes camel ride', 'Carved haveli mansions'] },
+      { id: 'i_srinagar', realm: 'india', realmLabel: 'India', rank: 13, name: 'Srinagar & Dal Lake', location: 'Jammu & Kashmir, India', region: 'North India', category: 'Mountains & Hills', rating: 4.9, season: 'Apr – Oct', days: 4, vibe: 'Heaven on Earth', img: 'images/i_srinagar.jpg', summary: 'Ornate wooden shikaras gliding across mirror-still waters framed by snow-dusted Himalayan peaks and historic floating gardens.', highlights: ['Dawn Dal Lake shikara', 'Mughal terraced gardens', 'Cedar houseboat stay'] },
+      { id: 'i_mysore', realm: 'india', realmLabel: 'India', rank: 14, name: 'Mysore Palace', location: 'Karnataka, India', region: 'South India', category: 'Heritage & Temples', rating: 4.8, season: 'Oct – Mar', days: 2, vibe: 'Illuminated Royalty', img: 'images/i_mysore.jpg', summary: 'An opulent Indo-Saracenic royal residence transformed at dusk into a shimmering jewel box glowing with thousands of warm golden bulbs.', highlights: ['Sunday palace illumination', 'Stained-glass Durbar Hall', 'Chamundi Hill overlook'] },
+      { id: 'i_meghalaya', realm: 'india', realmLabel: 'India', rank: 15, name: 'Cherrapunji Root Bridges', location: 'Meghalaya, India', region: 'Northeast India', category: 'Nature & Waterfalls', rating: 4.9, season: 'Oct – May', days: 4, vibe: 'Living Forest Magic', img: 'images/i_meghalaya.jpg', summary: 'Centuries-old living tree root bridges woven over crystal emerald streams amid misty rainforest canyons and cascading waterfalls.', highlights: ['Double-decker root bridge', 'Nohkalikai plunging falls', 'Emerald forest pools'] },
+
+      // ==================== 15 TAMIL NADU DESTINATIONS ====================
+      { id: 't_madurai', realm: 'tamilnadu', realmLabel: 'Tamil Nadu', rank: 1, name: 'Madurai (Meenakshi Temple)', location: 'Madurai, Tamil Nadu', region: 'South Tamil Nadu', category: 'Heritage & Temples', rating: 4.9, season: 'Oct – Mar', days: 2, vibe: 'Dravidian Splendor', img: 'images/t_madurai.jpg', summary: 'Towering kaleidoscopic gopurams sculpted with thousands of vivid divine figures rising majestically above the historic temple city of Madurai.', highlights: ['Illuminated twilight gopurams', 'Golden Lotus Tank reflection', 'Thousand Pillar Hall'] },
+      { id: 't_ooty', realm: 'tamilnadu', realmLabel: 'Tamil Nadu', rank: 2, name: 'Ooty (Nilgiri Hills)', location: 'The Nilgiris, Tamil Nadu', region: 'Western Ghats', category: 'Mountains & Hills', rating: 4.8, season: 'Apr – Jun · Sep – Nov', days: 3, vibe: 'Queen of Hills', img: 'images/t_ooty.jpg', summary: 'Rolling emerald tea carpets, crisp mountain mist, and the iconic UNESCO heritage Nilgiri Mountain Railway winding through blue peaks.', highlights: ['Nilgiri toy train journey', 'Doddabetta misty viewpoint', 'Emerald tea estate walks'] },
+      { id: 't_kanyakumari', realm: 'tamilnadu', realmLabel: 'Tamil Nadu', rank: 3, name: 'Kanyakumari', location: 'Kanyakumari, Tamil Nadu', region: 'Southern Tip', category: 'Beaches & Islands', rating: 4.9, season: 'Oct – Mar', days: 2, vibe: 'Three-Ocean Horizon', img: 'images/t_kanyakumari.jpg', summary: 'India’s dramatic southernmost tip where the Bay of Bengal, Arabian Sea, and Indian Ocean converge beside Vivekananda Rock Memorial.', highlights: ['Triveni sunrise vista', 'Vivekananda Rock ferry', 'Thiruvalluvar granite statue'] },
+      { id: 't_mahabalipuram', realm: 'tamilnadu', realmLabel: 'Tamil Nadu', rank: 4, name: 'Mahabalipuram', location: 'Chengalpattu, Tamil Nadu', region: 'Coromandel Coast', category: 'Heritage & Temples', rating: 4.8, season: 'Nov – Feb', days: 2, vibe: 'Coastal Antiquity', img: 'images/t_mahabalipuram.jpg', summary: 'Ancient 8th-century granite Pallava Shore Temple sculpted right on the golden coastline where gentle Bay of Bengal waves meet timeless stone.', highlights: ['Shore Temple at sunrise', 'Pancha Rathas monoliths', 'Arjuna’s Penance rock relief'] },
+      { id: 't_thanjavur', realm: 'tamilnadu', realmLabel: 'Tamil Nadu', rank: 5, name: 'Thanjavur (Brihadeeswarar)', location: 'Thanjavur, Tamil Nadu', region: 'Cauvery Delta', category: 'Heritage & Temples', rating: 4.9, season: 'Oct – Mar', days: 2, vibe: 'Chola Grandeur', img: 'images/t_thanjavur.jpg', summary: 'A monumental UNESCO Chola masterpiece built entirely of glowing interlocking granite, standing tall in timeless architectural perfection.', highlights: ['216-foot granite vimana', 'Massive carved Nandi statue', 'Warm sunset courtyard glow'] },
+      { id: 't_rameswaram', realm: 'tamilnadu', realmLabel: 'Tamil Nadu', rank: 6, name: 'Rameswaram & Pamban', location: 'Ramanathapuram, Tamil Nadu', region: 'Island Coast', category: 'Beaches & Islands', rating: 4.9, season: 'Oct – Apr', days: 2, vibe: 'Ocean Crossing', img: 'images/t_rameswaram.jpg', summary: 'Iconic engineering and sacred beauty where the dramatic Pamban sea bridge sweeps across crystal turquoise waters of the Gulf of Mannar.', highlights: ['Pamban Bridge sea crossing', 'Ramanathaswamy corridors', 'Agni Theertham shoreline'] },
+      { id: 't_kodaikanal', realm: 'tamilnadu', realmLabel: 'Tamil Nadu', rank: 7, name: 'Kodaikanal', location: 'Dindigul, Tamil Nadu', region: 'Palani Hills', category: 'Mountains & Hills', rating: 4.8, season: 'Apr – Jun · Sep – Oct', days: 3, vibe: 'Princess of Hills', img: 'images/t_kodaikanal.jpg', summary: 'A star-shaped emerald mountain lake encircled by tall misty pine forests, drifting clouds, and dramatic Western Ghats cliff drops.', highlights: ['Kodai Lake dawn boating', 'Coaker’s Walk cloud line', 'Pine Forest & Pillar Rocks'] },
+      { id: 't_chettinad', realm: 'tamilnadu', realmLabel: 'Tamil Nadu', rank: 8, name: 'Chettinad (Karaikudi)', location: 'Sivaganga, Tamil Nadu', region: 'Chettinad Heart', category: 'Culture & Cities', rating: 4.8, season: 'Oct – Mar', days: 2, vibe: 'Heritage Elegance', img: 'images/t_chettinad.jpg', summary: 'Grand sunlit heritage mansions adorned with carved Burma teak pillars, hand-pressed Athangudi geometric tiles, and celebrated cuisine.', highlights: ['Athangudi tile workshops', 'Heritage mansion courtyards', 'Kanadukathan royal lanes'] },
+      { id: 't_yercaud', realm: 'tamilnadu', realmLabel: 'Tamil Nadu', rank: 9, name: 'Yercaud', location: 'Salem, Tamil Nadu', region: 'Shevaroy Hills', category: 'Mountains & Hills', rating: 4.7, season: 'Oct – Jun', days: 2, vibe: 'Quiet Coffee Escape', img: 'images/t_yercaud.jpg', summary: 'Peaceful misty hill retreat framed by aromatic coffee estates, towering silver oak groves, and the tranquil waters of Emerald Lake.', highlights: ['Emerald Lake morning mist', 'Lady’s Seat panoramic cliff', 'Coffee & spice plantations'] },
+      { id: 't_hogenakkal', realm: 'tamilnadu', realmLabel: 'Tamil Nadu', rank: 10, name: 'Hogenakkal Falls', location: 'Dharmapuri, Tamil Nadu', region: 'Kaveri Gorge', category: 'Nature & Waterfalls', rating: 4.7, season: 'Jul – Mar', days: 1, vibe: 'Thundering Cascades', img: 'images/t_hogenakkal.jpg', summary: 'Dramatic wide waterfalls roaring over ancient dark carbonatite rock gorges where traditional round bamboo coracles glide through cool spray.', highlights: ['Coracle river gorge ride', 'Hanging bridge waterfall view', 'Sculpted canyon cliffs'] },
+      { id: 't_coimbatore', realm: 'tamilnadu', realmLabel: 'Tamil Nadu', rank: 11, name: 'Coimbatore (Adiyogi)', location: 'Coimbatore, Tamil Nadu', region: 'Western Ghats', category: 'Heritage & Temples', rating: 4.8, season: 'Sep – Mar', days: 2, vibe: 'Meditative Scale', img: 'images/t_coimbatore.jpg', summary: 'The monumental black steel Adiyogi sculpture resting serenely at the foothills of the misty green Velliangiri Mountains at sunset.', highlights: ['112-foot Adiyogi twilight glow', 'Velliangiri foothill backdrop', 'Dhyanalinga quiet sanctuary'] },
+      { id: 't_velankanni', realm: 'tamilnadu', realmLabel: 'Tamil Nadu', rank: 12, name: 'Velankanni Basilica', location: 'Nagapattinam, Tamil Nadu', region: 'East Coast', category: 'Culture & Cities', rating: 4.8, season: 'Oct – Mar', days: 1, vibe: 'Coastal Serenity', img: 'images/t_velankanni.jpg', summary: 'Radiant pure white Gothic spires gleaming gracefully beside swaying palms and the peaceful sunlit shore of the Bay of Bengal.', highlights: ['Gothic white spire architecture', 'Morning coastal breeze walk', 'Serene sunlit basilica plaza'] },
+      { id: 't_valparai', realm: 'tamilnadu', realmLabel: 'Tamil Nadu', rank: 13, name: 'Valparai', location: 'Coimbatore, Tamil Nadu', region: 'Anamalai Hills', category: 'Mountains & Hills', rating: 4.8, season: 'Sep – Mar', days: 2, vibe: 'Winding Emerald Hills', img: 'images/t_valparai.jpg', summary: 'A breathtaking ascent through 40 dramatic hairpin bends curving seamlessly across endless manicured tea estates and mist-kissed rainforest peaks.', highlights: ['40 scenic hairpin bends', 'Sholayar Dam reflections', 'Mist-covered tea valleys'] },
+      { id: 't_dhanushkodi', realm: 'tamilnadu', realmLabel: 'Tamil Nadu', rank: 14, name: 'Dhanushkodi', location: 'Rameswaram Island, Tamil Nadu', region: 'Land’s End', category: 'Beaches & Islands', rating: 4.9, season: 'Oct – Mar', days: 1, vibe: 'Edge of the Earth', img: 'images/t_dhanushkodi.jpg', summary: 'A surreal golden highway sandspit stretching directly into the horizon between the turquoise Indian Ocean and deeper blue Bay of Bengal.', highlights: ['Dual-ocean highway drive', 'Arichal Munai tip', 'Quiet coastal ruins'] },
+      { id: 't_courtallam', realm: 'tamilnadu', realmLabel: 'Tamil Nadu', rank: 15, name: 'Courtallam Falls', location: 'Tenkasi, Tamil Nadu', region: 'Western Ghats', category: 'Nature & Waterfalls', rating: 4.7, season: 'Jun – Sep', days: 1, vibe: 'Spa of the South', img: 'images/t_courtallam.jpg', summary: 'Lush emerald rainforest waterfalls tumbling down stepped mossy cliffs in the Western Ghats, cherished for cool refreshing herbal mist.', highlights: ['Five Falls stepped cascade', 'Main Falls cool spray', 'Surrounding misty forest hills'] }
+    ];
+
+    let activeRealm = 'all';
+    let activeCat = 'all';
+    let searchQuery = '';
+    let sortBy = 'featured';
+    let compactMode = false;
+    let currentModalIdx = 0;
+    let visibleList = [...DESTINATIONS];
+    let savedTrips = loadTrips();
+
+    function loadTrips() {
+      try {
+        const raw = localStorage.getItem('aurelia_trips_v1');
+        return raw ? JSON.parse(raw) : { w_santorini: 4, i_taj_mahal: 2, t_madurai: 2 };
+      } catch (e) {
+        return { w_santorini: 4, i_taj_mahal: 2, t_madurai: 2 };
+      }
+    }
+    function persistTrips() {
+      try { localStorage.setItem('aurelia_trips_v1', JSON.stringify(savedTrips)); } catch (e) {}
+    }
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+    function realmBadgeClass(realm) {
+      if (realm === 'world') return 'badge-realm-world';
+      if (realm === 'india') return 'badge-realm-india';
+      return 'badge-realm-tamilnadu';
+    }
+
+    function renderSpotlights() {
+      const picks = ['w_santorini', 'i_taj_mahal', 't_madurai'];
+      document.getElementById('spotlightGrid').innerHTML = picks.map(id => {
+        const d = DESTINATIONS.find(x => x.id === id);
+        return `
+          <article data-open="${d.id}" class="dest-card spotlight-card">
+            <img src="${d.img}" alt="${d.name}"  />
+            <div class="dest-card-scrim"></div>
+            <span class="card-badge ${realmBadgeClass(d.realm)}">${d.realmLabel} Icon</span>
+            <div class="spotlight-overlay-text">
+              <div class="card-location" style="color:var(--gold-400);">${d.location}</div>
+              <h3 class="card-title" style="color:#fff;font-size:1.75rem;">${d.name}</h3>
+              <p class="line-clamp-2" style="font-size:0.84rem;color:#e2e8f0;margin-top:0.35rem;">${d.summary}</p>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function getFilteredDestinations() {
+      let list = DESTINATIONS.filter(d => {
+        if (activeRealm !== 'all' && d.realm !== activeRealm) return false;
+        if (activeCat !== 'all' && d.category !== activeCat) return false;
+        if (searchQuery) {
+          const hay = `${d.name} ${d.location} ${d.region} ${d.category} ${d.vibe} ${d.summary} ${d.highlights.join(' ')}`.toLowerCase();
+          if (!hay.includes(searchQuery)) return false;
+        }
+        return true;
+      });
+      if (sortBy === 'rating') list.sort((a, b) => b.rating - a.rating || a.name.localeCompare(b.name));
+      else if (sortBy === 'az') list.sort((a, b) => a.name.localeCompare(b.name));
+      else list.sort((a, b) => {
+        const order = { world: 0, india: 1, tamilnadu: 2 };
+        return order[a.realm] - order[b.realm] || a.rank - b.rank;
+      });
+      return list;
+    }
+
+    function createCardHTML(d) {
+      const isFav = Boolean(savedTrips[d.id]);
+      if (compactMode) {
+        return `
+          <article data-open="${d.id}" class="dest-card">
+            <div class="dest-card-media">
+              <img src="${d.img}" alt="${d.name}" loading="lazy" />
+              <div class="dest-card-scrim"></div>
+              <button type="button" data-fav="${d.id}" class="fav-btn ${isFav ? 'saved' : ''}" aria-label="Save ${d.name}">${isFav ? '♥' : '♡'}</button>
+              <div class="spotlight-overlay-text" style="bottom:0.65rem;left:0.75rem;right:0.75rem;">
+                <div class="card-location" style="color:var(--gold-400);font-size:0.6rem;">${d.location}</div>
+                <h3 style="font-size:1rem;font-weight:700;color:#fff;">${d.name}</h3>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+      return `
+        <article data-open="${d.id}" class="dest-card reveal">
+          <div class="dest-card-media">
+            <img src="${d.img}" alt="${d.name}" loading="lazy" />
+            <div class="dest-card-scrim"></div>
+            <span class="card-badge ${realmBadgeClass(d.realm)}">#${d.rank} ${d.realmLabel}</span>
+            <button type="button" data-fav="${d.id}" class="fav-btn ${isFav ? 'saved' : ''}" aria-label="Save ${d.name}">${isFav ? '♥' : '♡'}</button>
+            <div style="position:absolute;bottom:0.75rem;left:0.75rem;right:0.75rem;display:flex;justify-content:space-between;align-items:center;">
+              <span class="pill-tag" style="background:rgba(0,0,0,0.5);font-size:0.68rem;">${d.category}</span>
+              <span class="pill-tag pill-gold" style="font-size:0.68rem;">★ ${d.rating}</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-location">${d.location}</div>
+            <h3 class="card-title">${d.name}</h3>
+            <p class="card-summary line-clamp-2">${d.summary}</p>
+            <div class="card-meta">
+              <span>🗓 ${d.season}</span>
+              <strong style="color:var(--text-main);">${d.days} days ideal →</strong>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderDestinations() {
+      visibleList = getFilteredDestinations();
+      const container = document.getElementById('destinationsContainer');
+      document.getElementById('resultsCount').textContent = `Showing ${visibleList.length} of ${DESTINATIONS.length}`;
+
+      if (!visibleList.length) {
+        container.innerHTML = `
+          <div class="section-block">
+            <div class="empty-state">
+              <div style="font-size:2.5rem;margin-bottom:0.5rem;">🧭</div>
+              <h3 class="section-title">No destinations match your filter</h3>
+              <p style="color:var(--text-muted);margin-top:0.4rem;">Try clearing your search term or switching back to All Realms.</p>
+              <button id="resetAllFilters" type="button" class="btn-gold" style="margin-top:1.25rem;">Reset Filters</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('resetAllFilters')?.addEventListener('click', resetFilters);
+        return;
+      }
+
+      const gridClass = compactMode ? 'destinations-grid compact' : 'destinations-grid';
+      if (activeRealm === 'all' && sortBy === 'featured' && !searchQuery && activeCat === 'all') {
+        const groups = [
+          { key: 'world', id: 'sec-world', cls: 'eyebrow-world', eyebrow: 'Global Icons · 15 Destinations', title: 'Most Admirable Places in the World', desc: 'From Aegean caldera sunsets and Japanese twilight pagodas to alpine peaks, golden deserts, and coral atolls.' },
+          { key: 'india', id: 'sec-india', cls: 'eyebrow-india', eyebrow: 'Incredible Heritage · 15 Destinations', title: 'Most Admirable Places in India', desc: 'Timeless marble symmetry, regal desert forts, emerald backwaters, Himalayan lakes, and living forest bridges.' },
+          { key: 'tamilnadu', id: 'sec-tamilnadu', cls: 'eyebrow-tn', eyebrow: 'Southern Splendor · 15 Destinations', title: 'Most Admirable Places in Tamil Nadu', desc: 'Towering Dravidian temples, misty Western Ghats tea hills, coastal granite wonders, heritage mansions, and dual-ocean shores.' }
+        ];
+        container.innerHTML = groups.map(g => `
+          <section id="${g.id}" class="section-block">
+            <div class="section-header">
+              <div>
+                <div class="eyebrow ${g.cls}">${g.eyebrow}</div>
+                <h2 class="section-title">${g.title}</h2>
+              </div>
+              <p class="section-desc">${g.desc}</p>
+            </div>
+            <div class="${gridClass}">${visibleList.filter(d => d.realm === g.key).map(createCardHTML).join('')}</div>
+          </section>
+        `).join('');
+      } else {
+        container.innerHTML = `<section class="section-block"><div class="${gridClass}">${visibleList.map(createCardHTML).join('')}</div></section>`;
+      }
+      observeReveals();
+    }
+
+    function observeReveals() {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(el => el.classList.add('visible'));
+        return;
+      }
+      const io = new IntersectionObserver((entries, obs) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('visible');
+            obs.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.06 });
+      els.forEach(el => io.observe(el));
+    }
+
+    function renderMosaic() {
+      document.getElementById('mosaicGrid').innerHTML = DESTINATIONS.map(d => `
+        <button type="button" data-open="${d.id}" title="${d.name} (${d.realmLabel})" class="mosaic-tile">
+          <img src="${d.img}" alt="${d.name}" loading="lazy" />
+        </button>
+      `).join('');
+    }
+
+    function openModalById(id) {
+      const list = visibleList.length ? visibleList : DESTINATIONS;
+      let idx = list.findIndex(d => d.id === id);
+      if (idx === -1) { visibleList = [...DESTINATIONS]; idx = DESTINATIONS.findIndex(d => d.id === id); }
+      currentModalIdx = Math.max(0, idx);
+      populateModal(visibleList[currentModalIdx]);
+      document.getElementById('detailModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function populateModal(d) {
+      document.getElementById('modalImg').src = d.img;
+      document.getElementById('modalImg').alt = d.name;
+      const badge = document.getElementById('modalRealmBadge');
+      badge.textContent = `${d.realmLabel} · #${d.rank}`;
+      badge.className = `pill-tag ${realmBadgeClass(d.realm)}`;
+      document.getElementById('modalCatBadge').textContent = d.category;
+      document.getElementById('modalRating').textContent = `★ ${d.rating} / 5`;
+      document.getElementById('modalTitle').textContent = d.name;
+      document.getElementById('modalLocation').textContent = d.location;
+      document.getElementById('modalDesc').textContent = d.summary;
+      document.getElementById('modalSeason').textContent = d.season;
+      document.getElementById('modalDays').textContent = `${d.days} days recommended`;
+      document.getElementById('modalRegion').textContent = d.region;
+      document.getElementById('modalVibe').textContent = d.vibe;
+      document.getElementById('modalHighlights').innerHTML = d.highlights.map(h => `
+        <li class="highlight-item"><span style="color:var(--gold-500);">✦</span><span>${h}</span></li>
+      `).join('');
+      syncModalFavBtn(d.id);
+    }
+
+    function syncModalFavBtn(id) {
+      const saved = Boolean(savedTrips[id]);
+      document.getElementById('modalFavIcon').textContent = saved ? '♥' : '♡';
+      document.getElementById('modalFavText').textContent = saved ? 'Saved in Trip List' : 'Save to Trip';
+    }
+
+    function closeModal() {
+      document.getElementById('detailModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function stepModal(delta) {
+      const list = visibleList.length ? visibleList : DESTINATIONS;
+      currentModalIdx = (currentModalIdx + delta + list.length) % list.length;
+      populateModal(list[currentModalIdx]);
+    }
+
+    function toggleFav(id) {
+      const d = DESTINATIONS.find(x => x.id === id);
+      if (!d) return;
+      if (savedTrips[id]) { delete savedTrips[id]; showToast(`Removed ${d.name} from Trip List`); }
+      else { savedTrips[id] = d.days; showToast(`Added ${d.name} (${d.days}d) to Trip List`); }
+      persistTrips();
+      updateTripUI();
+      renderDestinations();
+      if (document.getElementById('detailModal').classList.contains('open') && visibleList[currentModalIdx]?.id === id) syncModalFavBtn(id);
+    }
+
+    function updateTripUI() {
+      const ids = Object.keys(savedTrips).filter(id => DESTINATIONS.some(d => d.id === id));
+      const totalDays = ids.reduce((s, id) => s + Number(savedTrips[id] || 0), 0);
+      document.getElementById('favCountBadge').textContent = ids.length;
+      document.getElementById('drawerCount').textContent = ids.length;
+      document.getElementById('drawerTotalDays').textContent = totalDays;
+
+      const listEl = document.getElementById('drawerList');
+      if (!ids.length) {
+        listEl.innerHTML = `<div class="empty-state" style="border:none;"><div style="font-size:2.5rem;margin-bottom:0.5rem;">✈️</div><p><strong>Your trip wishlist is empty</strong></p><p style="font-size:0.8rem;color:var(--text-subtle);margin-top:0.25rem;">Tap the heart icon on any card to build your itinerary.</p></div>`;
+        return;
+      }
+      listEl.innerHTML = ids.map(id => {
+        const d = DESTINATIONS.find(x => x.id === id);
+        return `
+          <div class="trip-item">
+            <img src="${d.img}" alt="${d.name}" data-open="${d.id}" style="cursor:pointer;" />
+            <div style="flex:1;min-width:0;">
+              <div class="card-location" style="font-size:0.62rem;">${d.realmLabel}</div>
+              <div data-open="${d.id}" style="font-family:var(--font-serif);font-weight:700;font-size:0.92rem;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${d.name}</div>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-top:0.4rem;">
+                <div class="days-stepper">
+                  <button type="button" data-days-delta="-1" data-days-id="${d.id}">−</button>
+                  <span>${savedTrips[id]}d</span>
+                  <button type="button" data-days-delta="1" data-days-id="${d.id}">+</button>
+                </div>
+                <button type="button" data-fav="${d.id}" class="remove-btn">Remove</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openDrawer() {
+      document.getElementById('drawerBackdrop').classList.add('open');
+      document.getElementById('tripDrawer').classList.add('open');
+      updateTripUI();
+    }
+    function closeDrawer() {
+      document.getElementById('drawerBackdrop').classList.remove('open');
+      document.getElementById('tripDrawer').classList.remove('open');
+    }
+
+    function copyItinerary() {
+      const ids = Object.keys(savedTrips).filter(id => DESTINATIONS.some(d => d.id === id));
+      if (!ids.length) { showToast('Add a few destinations first!'); return; }
+      const total = ids.reduce((s, id) => s + Number(savedTrips[id] || 0), 0);
+      const text = [
+        `Aurelia Voyages — My Custom Destination Itinerary (${ids.length} places · ${total} days)`,
+        ...ids.map((id, i) => {
+          const d = DESTINATIONS.find(x => x.id === id);
+          return `${i + 1}. ${d.name} (${d.location}) — ${savedTrips[id]} days | Best: ${d.season}`;
+        })
+      ].join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Itinerary copied to clipboard!')).catch(() => fallbackCopy(text));
+      } else fallbackCopy(text);
+    }
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('Itinerary copied to clipboard!'); }
+      catch (e) { showToast('Could not copy automatically.'); }
+      document.body.removeChild(ta);
+    }
+
+    function resetFilters() {
+      activeRealm = 'all'; activeCat = 'all'; searchQuery = ''; sortBy = 'featured';
+      document.getElementById('heroSearch').value = '';
+      document.getElementById('filterSearch').value = '';
+      document.getElementById('sortSelect').value = 'featured';
+      syncBtns();
+      renderDestinations();
+    }
+    function syncBtns() {
+      document.querySelectorAll('.realm-btn').forEach(b => b.classList.toggle('active', b.dataset.realm === activeRealm));
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === activeCat));
+    }
+
+    document.addEventListener('click', (e) => {
+      const favBtn = e.target.closest('[data-fav]');
+      if (favBtn) { e.stopPropagation(); toggleFav(favBtn.dataset.fav); return; }
+      const deltaBtn = e.target.closest('[data-days-delta]');
+      if (deltaBtn) {
+        e.stopPropagation();
+        const id = deltaBtn.dataset.daysId;
+        savedTrips[id] = Math.max(1, Math.min(21, (Number(savedTrips[id]) || 1) + Number(deltaBtn.dataset.daysDelta)));
+        persistTrips(); updateTripUI(); return;
+      }
+      const jump = e.target.closest('[data-jump]');
+      if (jump) { resetFilters(); return; }
+      const quick = e.target.closest('[data-quick-realm]');
+      if (quick) {
+        activeRealm = quick.dataset.quickRealm; syncBtns(); renderDestinations();
+        document.getElementById('explorer').scrollIntoView({ behavior: 'smooth' }); return;
+      }
+      const openEl = e.target.closest('[data-open]');
+      if (openEl) { closeDrawer(); openModalById(openEl.dataset.open); }
+    });
+
+    document.getElementById('realmFilters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.realm-btn');
+      if (!btn) return;
+      activeRealm = btn.dataset.realm; syncBtns(); renderDestinations();
+    });
+    document.getElementById('categoryFilters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.cat-btn');
+      if (!btn) return;
+      activeCat = btn.dataset.cat; syncBtns(); renderDestinations();
+    });
+    document.getElementById('filterSearch').addEventListener('input', (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      document.getElementById('heroSearch').value = e.target.value;
+      renderDestinations();
+    });
+    document.getElementById('heroSearch').addEventListener('input', (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      document.getElementById('filterSearch').value = e.target.value;
+    });
+    document.getElementById('heroExploreBtn').addEventListener('click', () => {
+      searchQuery = document.getElementById('heroSearch').value.trim().toLowerCase();
+      document.getElementById('filterSearch').value = document.getElementById('heroSearch').value;
+      renderDestinations();
+      document.getElementById('explorer').scrollIntoView({ behavior: 'smooth' });
+    });
+    document.getElementById('heroSearch').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') document.getElementById('heroExploreBtn').click();
+    });
+    document.getElementById('sortSelect').addEventListener('change', (e) => { sortBy = e.target.value; renderDestinations(); });
+    document.getElementById('viewToggle').addEventListener('click', (e) => {
+      compactMode = !compactMode;
+      e.currentTarget.textContent = compactMode ? '▤ Cards' : '▦ Grid';
+      renderDestinations();
+    });
+
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    document.getElementById('modalPrev').addEventListener('click', () => stepModal(-1));
+    document.getElementById('modalNext').addEventListener('click', () => stepModal(1));
+    document.getElementById('modalFavBtn').addEventListener('click', () => {
+      const d = visibleList[currentModalIdx];
+      if (d) toggleFav(d.id);
+    });
+    document.getElementById('detailModal').addEventListener('click', (e) => { if (e.target.id === 'detailModal') closeModal(); });
+    document.getElementById('openSlideshowBtn').addEventListener('click', () => openModalById(DESTINATIONS[0].id));
+
+    document.addEventListener('keydown', (e) => {
+      if (document.getElementById('detailModal').classList.contains('open')) {
+        if (e.key === 'Escape') closeModal();
+        if (e.key === 'ArrowRight') stepModal(1);
+        if (e.key === 'ArrowLeft') stepModal(-1);
+      } else if (e.key === 'Escape') closeDrawer();
+    });
+
+    document.getElementById('openFavoritesBtn').addEventListener('click', openDrawer);
+    document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+    document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
+    document.getElementById('copyPlanBtn').addEventListener('click', copyItinerary);
+    document.getElementById('clearPlanBtn').addEventListener('click', () => {
+      savedTrips = {}; persistTrips(); updateTripUI(); renderDestinations(); showToast('Trip list cleared');
+    });
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+      try { localStorage.setItem('aurelia_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    });
+
+    (function init() {
+      try {
+        if (localStorage.getItem('aurelia_theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+          document.getElementById('themeIcon').textContent = '☀️';
+        }
+      } catch (e) {}
+      renderSpotlights();
+      renderDestinations();
+      renderMosaic();
+      updateTripUI();
+    })();
+
+    // Graceful fallback if any local image fails to load
+    document.addEventListener('error', (e) => {
+      if (e.target && e.target.tagName === 'IMG' && !e.target.dataset.fallbackApplied) {
+        e.target.dataset.fallbackApplied = '1';
+        e.target.classList.add('img-broken');
+        const label = (e.target.alt || 'Destination').replace(/[<>&"']/g, '');
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+          <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs>
+          <rect width="640" height="480" fill="url(#g)"/>
+          <text x="50%" y="48%" fill="#d8b76d" font-family="sans-serif" font-size="22" text-anchor="middle">${label}</text>
+          <text x="50%" y="56%" fill="#94a3b8" font-family="sans-serif" font-size="14" text-anchor="middle">Image unavailable — check images/ folder</text>
+        </svg>`;
+        e.target.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      }
+    }, true);
+  </script>
+</body>
+</html>
