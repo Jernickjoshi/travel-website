@@ -364,65 +364,83 @@ h1, h2, h3, .font-serif {
 }
 
 /* --------------------------------------------------------------------------
-   8. Team Grid & Cards
+   8. Testimonials Grid & Cards
    -------------------------------------------------------------------------- */
-.team-grid {
+.testimonial-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.5rem;
 }
 
-.team-card {
+.testimonial-card {
   background-color: var(--bg-card);
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-md);
-  overflow: hidden;
   box-shadow: var(--shadow-sm);
+  padding: 1.75rem;
   display: flex;
   flex-direction: column;
   transition: transform 0.32s var(--ease-out-expo), box-shadow 0.32s ease, border-color 0.25s ease;
 }
 
-.team-card:hover {
+.testimonial-card:hover {
   transform: translateY(-6px);
   box-shadow: var(--shadow-luxury);
   border-color: rgba(200, 162, 82, 0.45);
 }
 
-.team-photo {
-  width: 100%;
-  aspect-ratio: 4 / 4.2;
-  object-fit: cover;
-  background-color: var(--bg-elevated);
+.testimonial-rating {
+  color: var(--gold-500);
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  margin-bottom: 1rem;
 }
 
-.team-info {
-  padding: 1.35rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
+.testimonial-quote {
   flex: 1;
+  color: var(--text-muted);
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  margin-bottom: 1.5rem;
 }
 
-.team-name {
-  font-size: 1.25rem;
+.testimonial-person {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-soft);
+}
+
+.testimonial-avatar {
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-400), var(--gold-600));
+  color: var(--obsidian);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.testimonial-name {
+  font-family: var(--font-sans);
+  font-size: 1rem;
   font-weight: 700;
   color: var(--text-main);
 }
 
-.team-role {
+.testimonial-trip {
+  color: var(--gold-600);
   font-size: 0.78rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--gold-600);
-  margin-bottom: 0.3rem;
-}
-
-.team-bio {
-  font-size: 0.9rem;
-  color: var(--text-muted);
-  line-height: 1.55;
+  letter-spacing: 0.08em;
 }
 
 /* --------------------------------------------------------------------------
@@ -560,6 +578,9 @@ footer {
    -------------------------------------------------------------------------- */
 @media (max-width: 900px) {
   .mv-grid {
+    grid-template-columns: 1fr;
+  }
+  .testimonial-grid {
     grid-template-columns: 1fr;
   }
   .about-stats-grid {
